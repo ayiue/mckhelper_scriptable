@@ -1,0 +1,17 @@
+{
+  "name": "marchkov-scriptable",
+  "version": "1.1.8",
+  "private": true,
+  "description": "在 iOS Scriptable 中查询、确认预约并出示北大班车乘车码",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "check": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12"
+  }
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <title>马池口助手 v__APP_VERSION__</title>
+  <style>
+    :root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#18372e;background:#f4f5ef;--paper:#fff;--ink:#18372e;--muted:#68786e;--line:#dfe6dc;--accent:#236b51;--soft:#eaf1e6;--danger:#ad3c32;color-scheme:light dark}
+    *{box-sizing:border-box}body{margin:0;-webkit-text-size-adjust:100%;font-size:16px}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #c69b3e;outline-offset:3px}
+    .shell{max-width:640px;min-height:100vh;margin:auto;padding:20px 22px calc(26px + env(safe-area-inset-bottom))}.brand{height:68px}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent);margin:0 0 12px}h1{font-size:32px;letter-spacing:-.04em;line-height:1.2;margin:0 0 14px;font-weight:750}p{margin:0}.intro{white-space:pre-line;line-height:1.7;color:var(--muted);font-size:14px;margin-bottom:26px}.route-lines{white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}
+    .hero{padding:23px;border-radius:22px;background:var(--accent);color:white;margin:24px 0 18px;text-align:left;width:100%;border:0;display:block}.hero small{display:block;font-size:12px;letter-spacing:.08em;opacity:.75;margin-bottom:30px}.hero strong{font-size:25px;display:flex;justify-content:space-between;align-items:center;gap:14px}.hero p{font-size:13px;margin-top:12px;opacity:.8;line-height:1.5}.arrow{font-size:23px;font-weight:400}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:18px;text-align:left;padding:19px 16px;min-height:112px}.tile .tile-icon{display:block;font-size:21px;color:var(--accent);margin-bottom:16px}.tile strong{font-size:15px;display:block}.tile small{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+    .section-label{color:var(--muted);font-size:11px;letter-spacing:.14em;margin:28px 0 10px}.settings{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden}.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);width:100%;text-align:left;font-size:14px}.setting:last-child{border-bottom:0}.setting.danger{color:var(--danger)}
+    .cards{display:grid;gap:12px}.card{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:20px;border-radius:18px;text-align:left;width:100%;display:block}.card .card-time{font-size:28px;letter-spacing:-.03em;font-weight:720;display:inline-block;margin:0 12px 12px 0;font-variant-numeric:tabular-nums}.card .card-date{font-size:12px;color:var(--muted)}.card .card-name{font-size:16px;line-height:1.6;overflow-wrap:anywhere}.card .card-meta{font-size:12px;color:var(--accent);margin-top:14px;display:block}.card.simple{line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+    .panel{border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:23px;margin:22px 0}.panel .route-lines{font-size:17px}.badge{display:inline-block;border-radius:7px;padding:6px 9px;background:var(--soft);color:var(--accent);font-size:11px;letter-spacing:.05em;font-weight:650;margin-bottom:16px}.actions{display:grid;gap:11px;margin-top:25px}.primary,.secondary{width:100%;border-radius:14px;min-height:52px;padding:15px 18px;font-weight:650;line-height:1.4}.primary{background:var(--accent);border:1px solid var(--accent);color:#fff}.primary.danger{background:var(--danger);border-color:var(--danger)}.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}
+    label{display:block;font-size:13px;color:var(--muted);margin:20px 0 9px}input{display:block;min-width:0;width:100%;padding:16px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:13px;font-size:17px;line-height:1.4;appearance:none;-webkit-appearance:none}.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:18px}.footnote{margin-top:28px;font-size:11px;line-height:1.7;text-align:center;color:var(--muted)}
+    #busy{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#18372e;color:white;border:1px solid #426150;padding:13px 20px;border-radius:30px;font-size:13px;box-shadow:0 8px 28px #0002;z-index:10;white-space:nowrap}#busy[hidden]{display:none}.spinner{display:inline-block;width:12px;height:12px;border:2px solid #ffffff60;border-top-color:white;border-radius:50%;margin-right:9px;vertical-align:-2px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .qr-page{background:#f4f5ef;color:#18372e;--paper:#fff;--ink:#18372e;--muted:#68786e;--line:#dfe6dc;--accent:#236b51;--soft:#eaf1e6;color-scheme:light}.ticket{background:white;border:1px solid #dfe6dc;border-radius:23px;text-align:center;padding:25px 20px;margin:2px 0 18px}.ticket h1{font-size:21px;line-height:1.5;letter-spacing:-.02em;overflow-wrap:anywhere}.ticket .time{font-size:49px;font-weight:750;letter-spacing:-.04em;margin:15px 0 6px;font-variant-numeric:tabular-nums}.ticket .date{font-size:13px;color:#68786e}.qr{width:100%;max-width:340px;margin:24px auto 19px;background:#fff}.qr svg{display:block;width:100%;height:auto}.ticket-footer{border-top:1px dashed #dfe6dc;padding-top:17px;font-size:12px;color:#68786e;line-height:1.8}.ticket-footer strong{color:#236b51;font-weight:600}
+    @media(prefers-color-scheme:dark){:root{background:#15221d;--paper:#1d3027;--ink:#e4ede3;--muted:#a1b3a5;--line:#33483a;--accent:#89c4a2;--soft:#2b4535;--danger:#f39c91;color:var(--ink)}.hero,.primary{background:#387d5c;border-color:#387d5c;color:#fff}.primary.danger{background:#a54137;border-color:#a54137}.qr-page .primary{background:#236b51;border-color:#236b51}}
+    @media(max-width:360px){.shell{padding-left:16px;padding-right:16px}h1{font-size:29px}.ticket{padding:22px 12px}.grid{gap:9px}.tile{padding:16px 12px}}
+    html.qr-viewport{height:100%;overflow:hidden;overscroll-behavior:none}
+    body.qr-page{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none}
+    .qr-page .shell{height:100%;min-height:0;display:flex;flex-direction:column;padding:12px 16px calc(12px + env(safe-area-inset-bottom));padding-top:max(12px,env(safe-area-inset-top))}
+    .qr-page .brand{flex:0 0 auto;height:clamp(8px,6vh,68px)}
+    .qr-page #content{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px}
+    .qr-page .ticket{min-height:0;margin:0;padding:14px;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;gap:6px;overflow:hidden}
+    .qr-page .badge{justify-self:center;margin:0;padding:4px 8px}
+    .qr-page .ticket h1{font-size:clamp(16px,2.5vh,21px);line-height:1.3;margin:0}
+    .qr-page .ticket .time{font-size:clamp(30px,5.8vh,49px);line-height:1.1;margin:0}
+    .qr-page .qr{min-height:0;height:100%;width:100%;max-width:none;margin:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
+    .qr-page .qr>svg,.qr-hdr-white{grid-area:1/1;width:100%;height:100%;max-width:340px;max-height:340px}
+    .qr-hdr-white{display:none;object-fit:contain;dynamic-range-limit:no-limit}
+    @media(dynamic-range:high){
+      .qr.hdr-ready>.qr-hdr-white{display:block}
+      .qr.hdr-ready>svg>rect{visibility:hidden}
+      .qr-page .actions{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+      .qr-page .actions .qr-hdr-toggle{display:block}
+    }
+    .qr-page .ticket-footer{padding-top:6px;line-height:1.4}
+    .qr-page .actions{margin:0}
+    .qr-page .primary{min-height:44px;padding:11px 16px}
+    .qr-hdr-toggle{display:none;min-height:44px;padding:11px 12px;font-size:14px;white-space:nowrap}
+    .qr-page .footnote{margin:0;font-size:10px;line-height:1.4}
+    @media(max-height:500px) and (min-width:500px){
+      .qr-page .shell{max-width:900px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+      .qr-page .brand{height:8px}
+      .qr-page #content{grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:minmax(0,1fr) auto}
+      .qr-page .ticket{grid-area:1 / 1 / 3 / 2;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;align-items:center;padding:10px}
+      .qr-page .ticket>*{grid-column:1}
+      .qr-page .ticket .qr{grid-area:1 / 2 / 7 / 3}
+      .qr-page .ticket-footer{grid-row:6}
+      .qr-page .actions{grid-area:1 / 2;align-self:end;grid-template-columns:minmax(0,1fr)}
+      .qr-page .footnote{grid-area:2 / 2}
+    }
+    @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="shell"><header class="brand" aria-hidden="true"></header><main id="content" aria-live="polite"><h1>马池口助手</h1><p class="intro">正在连接界面…</p><p class="hint">v__APP_VERSION__ · 如果长时间停在这里，请关闭窗口后重新运行最新脚本。</p></main></div>
+  <div id="busy" role="status" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">正在处理，请稍候</span></div>
+  <script>
+    (() => {
+      'use strict';
+      const root = document.getElementById('content');
+      const busy = document.getElementById('busy');
+      // The JPEG itself decodes to pure SDR white when WebKit does not apply the gain map.
+      const qrHdrWhite = 'data:image/jpeg;base64,__QR_HDR_WHITE__';
+      let current = null;
+      let queued = null;
+      const clear = () => { while (root.firstChild) root.removeChild(root.firstChild); };
+      function deliver(answer) {
+        queued = answer;
+      }
+      const node = (tag, text, cls) => { const el = document.createElement(tag); if (text != null) el.textContent = text; if (cls) el.className = cls; return el; };
+      function button(text, cls, fn) { const el = node('button', text, cls); el.type = 'button'; el.addEventListener('click', fn); return el; }
+      function respond(action, value) {
+        if (!current || current.used) return;
+        const pending = current; pending.used = true;
+        root.querySelectorAll('input').forEach(el => { el.value = ''; });
+        root.querySelectorAll('button,input').forEach(el => { el.disabled = true; });
+        document.getElementById('busy-text').textContent = '正在处理，请稍候';
+        root.setAttribute('aria-busy', 'true'); busy.hidden = false;
+        current = null;
+        const answer = { id: pending.id, action };
+        if (value !== undefined) answer.value = value;
+        deliver(answer);
+      }
+      function intro(model, eyebrow) {
+        if (eyebrow) root.append(node('p', eyebrow, 'eyebrow'));
+        root.append(node('h1', model.title));
+        if (model.message) root.append(node('p', model.message, 'intro'));
+      }
+      function actions(primary, cancel = '返回', danger = false) {
+        const group = node('div', null, 'actions');
+        if (primary) group.append(button(primary, 'primary' + (danger ? ' danger' : ''), () => respond('confirm')));
+        if (cancel) group.append(button(cancel, 'secondary', () => respond('cancel')));
+        root.append(group);
+        return group;
+      }
+      function renderHome(model) {
+        intro({ title: '班车' });
+        const descriptions = ['过去 10 分钟 · 未来 60 分钟', '选择出行日期', '出示乘车码 / 取消预约', '查看结果未确认的请求'];
+        const icons = ['↗', '▦', '▣', '↻'];
+        const hero = button('', 'hero', () => respond('select', 0));
+        const heading = node('strong', model.items[0].label); heading.append(node('span', '↗', 'arrow'));
+        hero.append(heading, node('p', descriptions[0])); root.append(hero);
+        const grid = node('div', null, 'grid');
+        for (let i = 1; i < Math.min(model.items.length, 3); i++) {
+          const tile = button('', 'tile', () => respond('select', i));
+          tile.append(node('span', icons[i], 'tile-icon'), node('strong', model.items[i].label), node('small', descriptions[i])); grid.append(tile);
+        }
+        root.append(grid, node('p', '账户与记录', 'section-label'));
+        const settings = node('div', null, 'settings');
+        model.items.slice(3).forEach((item, offset) => {
+          const row = button('', 'setting' + (offset === 2 ? ' danger' : ''), () => respond('select', offset + 3));
+          row.append(node('span', item.label), node('span', '›', 'arrow')); settings.append(row);
+        });
+        root.append(settings);
+      }
+      function renderList(model) {
+        intro(model, '选择 / ' + model.items.length + ' 个选项');
+        const list = node('div', null, 'cards');
+        model.items.forEach((item, index) => {
+          const card = button('', 'card' + (item.time ? '' : ' simple'), () => respond('select', index));
+          if (item.time) {
+            card.append(node('span', item.time, 'card-time'), node('span', item.date, 'card-date'), node('div', item.name, 'card-name'));
+            if (item.meta) card.append(node('span', item.meta, 'card-meta'));
+          } else card.textContent = item.label;
+          list.append(card);
+        });
+        root.append(list); actions(null);
+      }
+      function renderForm(model) {
+        intro(model, model.kind === 'credentials' ? '账户 / 登录' : '补充信息');
+        const form = node('form');
+        const fields = [];
+        const add = (name, labelText, type, value, autocomplete) => {
+          const label = node('label', labelText); label.htmlFor = name;
+          const input = node('input'); input.id = name; input.name = name; input.type = type; input.value = value || ''; input.autocomplete = autocomplete;
+          input.autocapitalize = 'none'; input.spellcheck = false; input.required = true;
+          if (autocomplete === 'one-time-code') input.inputMode = 'numeric';
+          form.append(label, input); fields.push(input);
+        };
+        if (model.kind === 'credentials') {
+          add('username', '学号 / 工号', 'text', model.username, 'username');
+          add('password', 'IAAA 密码', 'password', '', 'current-password');
+        } else add('value', model.title, model.inputType || 'text', model.value, model.inputType === 'date' ? 'off' : 'one-time-code');
+        const group = node('div', null, 'actions'); const submit = node('button', model.kind === 'credentials' ? '登录并保存' : '继续', 'primary'); submit.type = 'submit';
+        group.append(submit, button('返回', 'secondary', () => respond('cancel'))); form.append(group);
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          const value = model.kind === 'credentials' ? { username: fields[0].value.trim(), password: fields[1].value } : fields[0].value.trim();
+          respond('submit', value);
+        });
+        root.append(form);
+        if (model.kind === 'credentials') root.append(node('p', '登录信息保存在 iOS Keychain 中。', 'hint'));
+      }
+      function renderQR(model) {
+        const ticket = node('section', null, 'ticket');
+        ticket.append(node('span', model.codeType, 'badge'), node('h1', model.name), node('div', model.time, 'time'), node('p', model.date, 'date'));
+        const qr = node('div', null, 'qr');
+        // Only native-generated QR SVG enters this field; server text always uses textContent.
+        qr.innerHTML = model.svg;
+        const hdrEnabled = model.hdrEnabled !== false;
+        if (hdrEnabled) {
+          // The SVG and HDR image meet in the same square, including the QR quiet zone.
+          const white = node('img', null, 'qr-hdr-white');
+          white.alt = '';
+          white.addEventListener('load', () => qr.classList.add('hdr-ready'), { once: true });
+          white.src = qrHdrWhite;
+          qr.prepend(white);
+        }
+        ticket.append(qr);
+        const footer = node('div', null, 'ticket-footer');
+        footer.append(node('p', '获取于 ' + model.fetchedAt));
+        ticket.append(footer); root.append(ticket);
+        actions('收起乘车码', null).append(
+          button(hdrEnabled ? '关闭 HDR' : '开启 HDR', 'secondary qr-hdr-toggle', () => respond('toggle-hdr')));
+        root.append(node('p', '收起后恢复原亮度。需要更新乘车码时，请返回重新获取。', 'footnote'));
+      }
+      window.Marchkov = {
+        version: 3,
+        setStatus(message) {
+          if (!busy.hidden) document.getElementById('busy-text').textContent = message;
+          return true;
+        },
+        // Rendering must finish synchronously, before Scriptable presents the window.
+        render(model) {
+          try {
+          current = { id: model.id, used: false };
+          queued = null;
+          clear(); root.removeAttribute('aria-busy'); busy.hidden = true;
+          document.body.classList.toggle('qr-page', model.kind === 'qr');
+          document.documentElement.classList.toggle('qr-viewport', model.kind === 'qr');
+          if (model.kind === 'home') renderHome(model);
+          else if (model.kind === 'list') renderList(model);
+          else if (model.kind === 'credentials' || model.kind === 'input') renderForm(model);
+          else if (model.kind === 'qr') renderQR(model);
+          else {
+            intro({ title: model.title }, model.kind === 'confirm' ? '请核对 / 确认' : '提示');
+            const panel = node('div', null, 'panel');
+            panel.append(node('p', model.message, 'route-lines')); root.append(panel);
+            actions(model.action || '好', model.kind === 'confirm' ? '返回，不执行' : null, model.destructive);
+          }
+          window.scrollTo(0, 0);
+          return { ok: true };
+          } catch (_) {
+            current = null; clear(); busy.hidden = true;
+            root.append(node('h1', '界面绘制失败'), node('p', 'UI-RENDER · 请关闭窗口，替换最新的完整脚本后重试。', 'intro'));
+            return { ok: false, code: 'UI-RENDER' };
+          }
+        },
+        // Always return a primitive string; WKWebView rejects undefined and some nullable bridges.
+        takeEvent() {
+          if (queued) {
+            const answer = queued;
+            queued = null;
+            return JSON.stringify(answer);
+          }
+          if (!current) return JSON.stringify({ action: 'stalled' });
+          return '';
+        },
+        close() {
+          root.querySelectorAll('input').forEach(el => { el.value = ''; });
+          if (current) respond('closed');
+          else deliver({ action: 'closed' });
+          // Do not erase the visible document as a side effect of native presentation completion.
+          busy.hidden = true;
+          return true;
+        },
+      };
+    })();
+  </script>
+</body>
+</html>
